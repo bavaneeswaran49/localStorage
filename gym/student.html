@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA Student</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            font-family: "Titillium Web", sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .course {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.8s;
+        }
+
+        .course:hover {
+            transform: translateY(-5px);
+        }
+
+        .course h2 {
+            margin: 0;
+            color: #222;
+        }
+
+        .course p {
+            margin: 8px 0 0;
+            color: #555;
+        }
+
+        #btn {
+            width: 70px;
+            height: 25px;
+            border-radius: 2px;
+            border: none;
+            background-color: gray;
+            color: #f4f4f9;
+            cursor: pointer;
+        }
+
+        .welcomeMsg {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: darkblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <p class="welcomeMsg" id="barani"></p>
+        <h1>Available Courses</h1>
+
+        <div class="course">
+            <h2>Price Action</h2>
+            <p>Price Action is the study of how the price of an asset moves over time. Learn it for <s>6000INR</s>
+                5499INR</p>
+            <button id="btn" onclick="pricepayment()">Pay</button>
+        </div>
+
+        <div class="course">
+            <h2>Smart Money Concept</h2>
+            <p>Smart Money Concept is a trading approach that follows big financial institutions. Learn it for
+                <s>3000INR</s> 2499INR</p>
+            <button id="btn" onclick="pricepaymentsmc()">Pay</button>
+        </div>
+
+        <div class="course">
+            <h2>ICT</h2>
+            <p>ICT is another trading strategy that focuses on market structure and liquidity. Learn it for
+                <s>2000INR</s> 1499INR</p>
+            <button id="btn" onclick="pricepaymentict()">Pay</button>
+        </div>
+    </div>
+
+    <script>
+        function pricepayment() {
+            window.location.href = "price.html";
+        }
+        function pricepaymentsmc() {
+            window.location.href = "smc.html";
+        }
+        function pricepaymentict() {
+            window.location.href = "ict.html";
+        }
+
+        // Show logged-in student name
+        window.addEventListener('DOMContentLoaded', () => {
+            let loggedInUsername = (localStorage.getItem("username") || "").trim();
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+            let currentUser = users.find(user => user.name.trim() === loggedInUsername);
+            let barani = document.getElementById("barani");
+
+            if (currentUser && currentUser.role.toLowerCase() === "student") {
+                barani.innerHTML = `Welcome ${currentUser.name}`;
+            } else {
+                barani.innerHTML = `No Student Logged In`;
+            }
+        });
+    </script>
+
+</body>
+
+</html>

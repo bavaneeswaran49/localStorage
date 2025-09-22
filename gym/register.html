@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA Register</title>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+    * {
+        padding: 0px;
+        margin: 0px;
+        font-family: "Titillium Web", sans-serif;
+
+
+    }
+
+body{
+    background-image: url(https://wallpaperaccess.com/full/5142874.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+}
+    .registration {
+        height: 510px;
+        width: 550px;
+        background-color: grey;
+        color: aliceblue;
+        border-radius: 30px;
+        margin-top: 80px;
+        margin-left: 325px;
+
+        /* margin-top: 70px; */
+    }
+
+    .registration:hover {
+        box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+    }
+
+    .reg1 {
+        margin-left: 75px;
+        padding-top: 50px;
+    }
+
+    #uname {
+        margin-left: 95px;
+        margin-top: 30px;
+    }
+
+    #uage {
+        margin-left: 110px;
+    }
+
+    #uemail {
+        margin-left: 95px;
+    }
+
+    #unumber {
+        margin-left: 20px;
+    }
+
+    #spass {
+        margin-left: 70px;
+    }
+
+    #scon {
+        margin-left: 20px;
+    }
+
+    #submit {
+        height: 25px;
+        width: 60px;
+        border-radius: 20px;
+        border: none;
+        color: gray;
+        margin-left: 225px;
+        margin-top: 10px;
+    }
+
+    #submit:hover {
+        background-color: gray;
+        color: aliceblue;
+        border: white solid 1px;
+        box-shadow: rgba(255, 255, 255, 0.1) 0px 8px 24px, rgba(255, 255, 255, 0.1) 0px 16px 56px, rgba(255, 255, 255, 0.1) 0px 24px 80px;
+        ;
+    }
+
+    .combi {
+        text-decoration: none;
+        color: black;
+    }
+
+    .combi:hover {
+        color: aliceblue;
+    }
+
+    #mySelect {
+        margin-top: 15px;
+    }
+
+    #one {
+        font-size: 10px;
+    }
+</style>
+<script>
+    function saveelements(event) {
+        event.preventDefault();
+        const name = document.getElementById("uname").value;
+        const age = document.getElementById("uage").value;
+        const email1 = document.getElementById("uemail").value;
+        const number = document.getElementById("unumber").value;
+
+
+        const newpass = document.getElementById("spass").value;
+        const conpass = document.getElementById("scon").value;
+        const one = document.getElementById("one");
+
+        const role = document.getElementById("mySelect").value;
+
+        if (newpass !== conpass) {
+            one.innerHTML = "Your Password does not match";
+            return;
+        }
+        else {
+            one.innerHTML = "Your Password has been set";
+        }
+
+        const user = {
+            name: name,
+            age: age,
+            email1: email1,
+            number: number,
+            newpassword: newpass,
+            // conformpassword: conpass,
+            role: role
+        };
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        users.push(user);
+        localStorage.setItem("users", JSON.stringify(users));
+
+        document.getElementById("uname").value = "";
+        document.getElementById("uage").value = "";
+        document.getElementById("uemail").value = "";
+        document.getElementById("unumber").value = "";
+        document.getElementById("spass").value = "";
+        document.getElementById("scon").value = "";
+
+
+        setTimeout(() => {
+            window.location.href = "./login.html"
+        }, 1000);
+    };
+
+</script>
+
+<body>
+    <form onsubmit="saveelements(event)">
+        <div class="registration">
+            <div class="reg1">
+                <h2>Registration</h2>
+                <label for>USER NAME:</label><input type="text" id="uname" placeholder="Enter your User Name"
+                    required><br><br>
+                <label for>USER AGE:</label><input type="text" id="uage" placeholder="Enter your User Age"
+                    required><br><br>
+                <label for>USER EMAIL:</label><input type="email" id="uemail" placeholder="Enter your User Email"
+                    required><br><br>
+                <label for>USER PHONE NUMBER:</label><input type="text" id="unumber" placeholder="Enter your User Phone"
+                    required><br><br>
+                <label for>SET PASSWORD:</label>
+                <input type="password" id="spass" placeholder="Set Password" required><br><br>
+                <label for>CONFORM PASSWORD:</label>
+                <input type="password" id="scon" placeholder="Conform Password " required><br>
+                <p id="one"></p>
+                <label for="framework">SELECT YOUR TYPE:</label>
+                <select id="mySelect">
+                    <option value=""> --Select--</option>
+                    <option value="Student">Student</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Admin">Admin</option>
+                </select>
+                </select><br>
+                <button type="submit" id="submit">submit</button>
+
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

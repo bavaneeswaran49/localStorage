@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+* {
+    margin: 0px;
+    padding: 0px;
+    font-family: "Titillium Web", sans-serif;
+}
+body{
+    background-image: url(https://wallpaperaccess.com/full/5569190.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+}
+.navbar1 {
+    background-color: grey;
+    height: 50px;
+    width: 100%;
+}
+
+.text {
+    color: aliceblue;
+    font-size: 25px;
+    padding-top: 6px;
+    padding-left: 10px;
+}
+
+.navbar12 {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+
+}
+
+.navbar1 {
+    display: flex;
+    gap: 900px;
+    position: fixed;
+    top: 0px;
+
+}
+
+.navbar13 {
+    height: 30px;
+    width: 80px;
+    background-color: aliceblue;
+    border-radius: 10px;
+    margin-top: 3px;
+}
+
+.navbar13:hover {
+    color: aliceblue;
+    background-color: gray;
+    border: solid aliceblue 1px;
+    cursor: pointer;
+}
+
+.login {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: 15px;
+    margin-top: 2px;
+
+
+}
+
+.combi {
+    text-decoration: none;
+    color: grey;
+}
+
+.combi:hover {
+    color: aliceblue;
+}
+
+.register {
+    font-size: 15px;
+    justify-content: center;
+    text-align: center;
+    font-size: 15px;
+    margin-top: 2px;
+
+}
+
+.text1 {
+    text-align: center;
+    margin-top: 150px;
+    height: 150px;
+    width: 450px;
+    background-color: gray;
+    border-radius: 20px;
+    margin-left: 475px;
+}
+
+.font {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    color: aliceblue;
+    padding-top: 20px;
+}
+
+#log {
+    margin-left: 10px;
+}
+
+#log1 {
+    margin-left: 15px;
+}
+p{
+    color: white;
+}
+#loginn {
+    margin-top: 350px;
+    margin-bottom: 150px;
+    margin-left: 455px;
+    background-color: gray;
+    color: white;
+    height: 300px;
+    width: 500px;
+    border-radius: 50px;
+}
+
+#log12 {
+    margin-left: 130px;
+    padding-top: 50px;
+}
+
+.submit {
+    height: 25px;
+    width: 60px;
+    border-radius: 20px;
+    border: none;
+    color: grey;
+    margin-left: 150px;
+}
+
+.submit:hover {
+    background-color: gray;
+    color: aliceblue;
+    border: white solid 1px;
+}
+.texttt1{
+    height: 100px;
+    width: 30px ;
+    background-color:green ;
+    border-radius: 2px;
+}
+.texttt11{
+    height: 100px;
+    width: 30px ;
+    background-color:red ;
+    border-radius: 2px;
+}
+.textt1{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+    margin-left: 100px;
+}
+.tamil{
+    font-size: 14px;
+    color: white;
+    margin-top: 30px;
+    margin-left: 1px;
+}
+p{
+    width: 250px;
+}

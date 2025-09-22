@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA Admin </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+        body {
+            font-family: "Titillium Web", sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            color: gray;
+        }
+
+        h2 {
+            color: gray;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            border-top: rgba(0, 128, 0, 0.466) solid 10px;
+            border-bottom: 10px rgba(255, 0, 0, 0.629) solid;
+        }
+
+        th {
+            color: red;
+        }
+
+        td {
+            color: green;
+        }
+
+        th,
+        td {
+            border: 0.5px solid gray;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="admin"> </h1>
+
+    <h2>Staff Details</h2>
+    <table id="stafftable">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Number</th>
+            <th>Password</th>
+        </tr>
+    </table>
+
+    <h2>Student Details</h2>
+    <table id="studenttable">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Number</th>
+            <th>Password</th>
+        </tr>
+    </table>
+
+    <script>
+        // Fetch all users from localStorage
+        let loggedInUsername = (localStorage.getItem("username") || "").trim();
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let currentUser = users.find(user => user.name.trim() === loggedInUsername);
+        // let admin = document.getElementById("admin");
+        if (currentUser && currentUser.role.toLowerCase() === "admin") {
+            document.getElementById("admin").innerHTML = "Welcome " + currentUser.name;
+        } else {
+            document.getElementById("admin").innerHTML = "No Admin Logged In";
+        }
+        let stafftable = document.getElementById("stafftable");
+        let studenttable = document.getElementById("studenttable");
+        console.log(JSON.parse(localStorage.getItem("users")));
+
+        users.forEach(user => {
+            if (user.role.toLowerCase() === "staff") {
+                let row = `<tr>
+                            <td>${user.name}</td>
+                            <td>${user.age}</td>
+                            <td>${user.email1}</td>
+                            <td>${user.number}</td>
+                            <td>${user.newpassword}</td>
+                           </tr>`;
+                stafftable.innerHTML += row;
+            }
+            if (user.role.toLowerCase() === "student") {
+                let row = `<tr>
+                            <td>${user.name}</td>
+                            <td>${user.age}</td>
+                            <td>${user.email1}</td>
+                            <td>${user.number}</td>
+                             <td>${user.newpassword}</td>
+                           </tr>`;
+                studenttable.innerHTML += row;
+            }
+        });
+    </script>
+</body>
+
+</html>

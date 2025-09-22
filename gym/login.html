@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Login</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+        * {
+            padding: 0px;
+            margin: 0px;
+            font-family: "Titillium Web", sans-serif;
+
+        }
+body{
+    background-image: url(https://wallpaperaccess.com/full/14682644.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+}
+        #log {
+            margin-left: 10px;
+        }
+
+        #log1 {
+            margin-left: 15px;
+        }
+
+        .login {
+            margin-top: 150px;
+            margin-left: 400px;
+            background-color: gray;
+            color: white;
+            height: 300px;
+            width: 500px;
+            border-radius: 50px;
+        }
+
+        .log1 {
+            margin-left: 100px;
+            padding-top: 50px;
+        }
+
+        .submit {
+            height: 25px;
+            width: 60px;
+            border-radius: 20px;
+            border: none;
+            color: grey;
+            margin-left: 150px;
+        }
+
+        .submit:hover {
+            background-color: gray;
+            color: aliceblue;
+            border: white solid 1px;
+        }
+    </style>
+    <script>
+        function checkvalues(event) {
+            event.preventDefault();
+            let log = document.getElementById("log").value;
+            let log1 = document.getElementById("log1").value;
+            let para = document.getElementById("para");
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            const findstudent = users.find(user => (user.email1.trim() === log && user.newpassword.trim() === log1));
+            if (findstudent) {
+                let username = findstudent.name.trim();
+                let role = findstudent.role.toLowerCase();
+                localStorage.setItem("username", username);
+
+                if (role === "admin") {
+                    setTimeout(() => {
+                        window.location.href = "./admin.html";
+                    }, 1000)
+
+                }
+                else if (role === "staff") {
+                    setTimeout(() => {
+                        window.location.href = "./staff.html";
+                    }, 1000)
+
+                }
+                else if (role === "student") {
+                    setTimeout(() => {
+                        window.location.href = "./student.html";
+                    }, 1000);
+
+
+                }
+                window.alert(`Welcome to Alpha Community${username}, ${role}`);
+            } else {
+
+                async function fetch() {
+                    para.innerHTML = "Fetching for Data...";
+                    return new Promise((resolve, reject) => {
+                        setTimeout(() => {
+                            reject(" Data has been missmatched <br>please Re-register");
+                        }, 1000);
+                    });
+                }
+
+                async function handleFetch() {
+                    try {
+                        let result = await fetch();
+                        para.innerHTML = result;
+                    } catch (error) {
+                        para.innerHTML = error;
+                    }
+                }
+
+                handleFetch();
+            }
+
+        } document.getElementById("log1").value = "";
+        document.getElementById("log").value = "";
+
+    </script>
+</head>
+
+<body>
+    <form onsubmit="checkvalues(event)">
+        <div class="login">
+            <div class="log1">
+                <h2>LOGIN</h2><br>
+                <label for="">USER EMAIL:</label><input type="text" placeholder="Enter your user name" id="log"
+                    required><br><br>
+                <label for="">PASSWORD:</label><input type="password" placeholder="Password" id="log1" required><br><br>
+                <button type="submit" class="submit" onclick="bavan() ">SUBMIT</button>
+                <p id="para"></p>
+            </div>
+        </div>
+    </form>
+</body>
+
+</html>

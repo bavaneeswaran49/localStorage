@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA Staff</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+        body {
+            font-family: "Titillium Web", sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            color: darkgreen;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            border-top: 10px solid rgba(29, 108, 29, 0.651);
+        }
+
+        th {
+            border-bottom: 10px solid rgba(255, 0, 0, 0.601);
+            border-left: 0.5px solid black;
+            border-right: 0.5px solid black;
+        }
+
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="staff"></h1>
+    <h2>Student Details</h2>
+
+    <table id="studentTable">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+            <th>Number</th>
+        </tr>
+    </table>
+
+    <script>
+        let loggedInUsername = (localStorage.getItem("username") || "").trim();
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        // Find the logged-in user object
+        let currentUser = users.find(user => user.name.trim() === loggedInUsername);
+
+        // Show welcome message if staff is logged in
+        let welcomeElement = document.getElementById("staff");
+        if (currentUser && currentUser.role.toLowerCase() === "staff") {
+            welcomeElement.innerHTML = "Welcome " + currentUser.name;
+        } else {
+            welcomeElement.innerHTML = "No Staff Logged In";
+        }
+
+        // Populate students table
+        let studentTable = document.getElementById("studentTable");
+        users.forEach(user => {
+            if (user.role.toLowerCase() === "student") {
+                let row = `<tr>
+                     <td>${user.name}</td>
+                     <td>${user.age}</td>
+                     <td>${user.email1}</td>
+                     <td>${user.number}</td>
+                   </tr>`;
+                studentTable.innerHTML += row;
+            }
+        });
+    </script>
+</body>
+
+</html>
